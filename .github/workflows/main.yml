@@ -2,15 +2,16 @@ name: Build APK
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ "main", "master" ]
   workflow_dispatch:
 
 jobs:
   build:
+    name: Build Debug APK
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
@@ -22,27 +23,20 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Grant execute permission for gradlew
+      - name: Generate Gradle Wrapper
         run: |
-          if [ -f "./gradlew" ]; then
-            chmod +x ./gradlew
-          else
-            echo "No gradlew found, will use gradle wrapper generation"
-          fi
+          gradle wrapper --gradle-version 8.7
+          chmod +x gradlew
 
       - name: Build Debug APK
-        run: |
-          if [ -f "./gradlew" ]; then
-            ./gradlew assembleDebug --stacktrace
-          else
-            # Fallback if no wrapper
-            gradle wrapper --gradle-version 8.2
-            ./gradlew assembleDebug --stacktrace
-          fi
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: List APK
+        run: find app/build/outputs -name "*.apk" || true
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: XAim-APK
           path: app/build/outputs/apk/debug/app-debug.apk
-          retention-days: 7
+          if-no-files-found: warn
