@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">X Aim</string>
+    <string name="accessibility_service_description">X Aim needs Accessibility permission to perform touch injection for aim assist.</string>
+</resources>

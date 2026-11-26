@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp"
+    android:background="#0A0E14">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="X AIM"
+        android:textSize="42sp"
+        android:textStyle="bold"
+        android:textColor="#00E5FF"
+        android:letterSpacing="0.2" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Red Outline Strong Lock"
+        android:textColor="#78909C"
+        android:textSize="14sp"
+        android:layout_marginTop="8dp" />
+
+    <Button
+        android:id="@+id/btnAccessibility"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="1. Enable Accessibility"
+        android:layout_marginTop="40dp"
+        android:backgroundTint="#00E5FF"
+        android:textColor="#000" />
+
+    <Button
+        android:id="@+id/btnOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="2. Enable Overlay Permission"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="#00B8D4"
+        android:textColor="#000" />
+
+    <Button
+        android:id="@+id/btnStart"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="3. Start X Aim"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="#00C853"
+        android:textColor="#000" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="After starting, a floating button will appear.\nTap it to toggle Aim ON/OFF."
+        android:textColor="#78909C"
+        android:textSize="12sp"
+        android:gravity="center"
+        android:layout_marginTop="24dp" />
+
+</LinearLayout>
